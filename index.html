@@ -40,9 +40,11 @@ button,input,select{font:inherit}
 .rec{background:var(--sf);border:1px solid var(--bd);border-left:4px solid var(--ac);border-radius:14px;padding:13px;margin-bottom:12px}
 .rec.ug{border-left-color:var(--wn);background:#fffdf7}
 .rec.fl{border-left-color:var(--dg);background:#fffafa}
+.rec.ok{border-left-color:var(--ok);background:#f7fef9}
 .rec-b{font-size:11px;font-weight:700;color:var(--ac)}
 .rec.ug .rec-b{color:var(--wn)}
 .rec.fl .rec-b{color:var(--dg)}
+.rec.ok .rec-b{color:var(--ok)}
 .nt{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--tx2);margin-bottom:9px}
 .sum{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
 .sc{background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:9px 11px}
@@ -118,7 +120,7 @@ button,input,select{font:inherit}
 window.onerror=function(m,u,l){var e=document.getElementById("lsS");if(e)e.innerHTML="<div class=emp style=color:#b91c1c>エラー("+l+"行目): "+m+"</div>";};
 (function(){
   const KT="htz_t3",KC="htz_c3",D24=864e5,D48=1728e5,P30=18e5;
-  const CAT=[["LINE返信",3],["ES作成",10],["提案案件だし",20],["提案アポ取り",5],["求人提案準備",30],["状況確認連絡",3],["その他",10]];
+  const CAT=[["LINE返信",3],["ES作成",10],["提案案件だし",20],["提案アポ取り",5],["求人提案準備",30],["状況確認連絡",3],["掘り起こし",30],["その他",10]];
   const PH=["ヒアリング","案件だし","提案","再度案件だし","面接設定","面接実施","実施後対応","内定承諾待ち"];
   const END=["成約","不採用","案件なし見切り"];
   const HOL=new Set(["2026-01-01","2026-01-12","2026-02-11","2026-02-23","2026-03-20","2026-04-29","2026-05-03","2026-05-04","2026-05-05","2026-05-06","2026-07-20","2026-08-11","2026-09-21","2026-09-22","2026-09-23","2026-10-12","2026-11-03","2026-11-23","2027-01-01","2027-01-11","2027-02-11","2027-02-23","2027-03-21","2027-03-22","2027-04-29","2027-05-03","2027-05-04","2027-05-05","2027-07-19","2027-08-11","2027-09-20","2027-09-23","2027-10-11","2027-11-03","2027-11-23"]);
@@ -144,6 +146,7 @@ window.onerror=function(m,u,l){var e=document.getElementById("lsS");if(e)e.inner
   const prune=()=>{const n=Date.now(),b=ts.length;ts=ts.filter(t=>t.s==="done"?n-(t.ca||t.c)<D24:n-t.c<D48);if(ts.length!==b)save()};
   const pauseAct=n=>{const a=ts.find(t=>t.s==="active");if(!a)return;const e=a.st?n-a.st:0;a.e=(a.e||0)+e;a.r-=e;a.st=null;a.pa=n;a.s="paused"};
   const start=id=>{const n=Date.now(),t=ts.find(x=>x.id===id);if(!t)return;pauseAct(n);t.s="active";t.st=n;t.pa=null;save();render()};
+  const startDig=()=>{const n=Date.now();pauseAct(n);ts.push({id:"t"+n+Math.random().toString(36).slice(2,6),t:"掘り起こし",cat:"掘り起こし",cid:"",m:30,r:18e5,e:0,s:"active",c:n,st:n,pa:null,ca:null});save();render()};
   const pause=id=>{const n=Date.now(),t=ts.find(x=>x.id===id&&x.s==="active");if(!t)return;pauseAct(n);save();render()};
   const touchCand=cid=>{const c=cs.find(x=>x.id===cid);if(!c)return;c.la=Date.now();if(c.w&&c.w<=ymd(Date.now()))c.w=""};
   const done=id=>{
@@ -164,13 +167,14 @@ window.onerror=function(m,u,l){var e=document.getElementById("lsS");if(e)e.inner
     const td=ts.filter(t=>t.s==="todo").sort((a,b)=>a.c-b.c);
     if(td.length)return{k:"task",t:td[0],r:"次に着手する未着手タスク",cls:""};
     if(p.length){p.sort((a,b)=>a.pa-b.pa);return{k:"task",t:p[0],r:"中断中のタスクを再開",cls:""}}
-    return null;
+    return{k:"dig",r:"空き時間（未着手なし）",cls:"ok"};
   };
   const render=()=>{
     prune();const n=Date.now(),a=ts.find(t=>t.s==="active");
     $("actS").innerHTML=a?`<div class="act"><div class="act-r"><span class="pill">実行中</span><span>${a.cid?esc(cName(a.cid))+" / ":""}${esc(a.cat)}</span></div><h2 class="act-t">${esc(a.t)}</h2><div class="tm"><div class="tm-v ${rem(a,n)<0?"ov":""}" id="lvT">${clk(rem(a,n))}</div><div class="tm-m"><div>${rem(a,n)<0?"超過":"残り"}</div><div>目標 ${hm(a.st+a.r)} / ${a.m}分</div></div></div><div class="g2"><button class="btn btn-l" data-a="pause" data-id="${a.id}">中断</button><button class="btn btn-w" data-a="done" data-id="${a.id}">完了にする</button></div></div>`:"";
     const rc=a?null:nextRec();
     if(!rc)$("recS").innerHTML="";
+    else if(rc.k==="dig")$("recS").innerHTML=`<div class="rec ok"><div class="cd-t"><span class="rec-b">${rc.r}</span><span class="tg tg-ok">30分</span></div><div class="ct-t">掘り起こしを30分やりませんか？</div><div class="mt"><span>未着手の仕事と要フォローが空です</span></div><button class="btn btn-p btn-sm" data-a="dig">30分掘り起こしを開始</button></div>`;
     else if(rc.k==="cand")$("recS").innerHTML=`<div class="rec fl"><div class="cd-t"><span class="rec-b">${rc.r}</span><span class="tg tg-b">${esc(rc.c.ph)}</span></div><div class="ct-t">${esc(rc.c.n)}</div><div class="ac"><button class="btn btn-p btn-sm" data-a="addFor" data-id="${rc.c.id}">タスク開始</button><button class="btn btn-o btn-sm" data-a="touch" data-id="${rc.c.id}">対応済みにする</button><button class="btn btn-o btn-sm" data-a="editC" data-id="${rc.c.id}">フェーズ/待機</button></div></div>`;
     else $("recS").innerHTML=`<div class="rec ${rc.cls}"><div class="cd-t"><span class="rec-b">${rc.r}</span><span class="tg">${esc(rc.t.cat)}</span></div><div class="ct-t">${rc.t.cid?'<span class="tg tg-b">'+esc(cName(rc.t.cid))+'</span> ':""}${esc(rc.t.t)}</div><div class="mt"><span>目安 ${Math.max(1,Math.ceil(Math.max(0,rc.t.r)/6e4))}分</span></div><button class="btn btn-p btn-sm" data-a="start" data-id="${rc.t.id}">${rc.t.s==="paused"?"再開する":"開始する"}</button></div>`;
     const td=ts.filter(t=>t.s==="todo").sort((x,y)=>x.c-y.c),ps=ts.filter(t=>t.s==="paused").sort((x,y)=>x.pa-y.pa),dn=ts.filter(t=>t.s==="done").sort((x,y)=>(y.ca||0)-(x.ca||0));
@@ -224,7 +228,7 @@ window.onerror=function(m,u,l){var e=document.getElementById("lsS");if(e)e.inner
       <div class="g2"><button class="btn btn-d" id="delC">求職者を削除</button><button class="btn btn-p" id="svC">保存する</button></div>`;
     $("candM").classList.add("on");
   };
-  const openNxt=()=>{const rc=nextRec();if(!rc)return;$("nxtB").innerHTML=`<p class="mt">${rc.r}</p><div class="cd" style="margin-bottom:10px"><div class="ct-t">${rc.k==="cand"?esc(rc.c.n)+"（"+esc(rc.c.ph)+"）":esc(rc.t.t)}</div></div><div class="g2"><button class="btn btn-o" id="skpN">あとにする</button><button class="btn btn-p" id="goN" data-k="${rc.k}" data-id="${rc.k==="cand"?rc.c.id:rc.t.id}">${rc.k==="cand"?"タスク作成":"開始/再開"}</button></div>`;$("nxtM").classList.add("on")};
+  const openNxt=()=>{const rc=nextRec();if(!rc)return;const label=rc.k==="dig"?"掘り起こし（30分）":rc.k==="cand"?esc(rc.c.n)+"（"+esc(rc.c.ph)+"）":esc(rc.t.t);const btnTxt=rc.k==="dig"?"30分開始する":rc.k==="cand"?"タスク作成":"開始/再開";$("nxtB").innerHTML=`<p class="mt">${rc.r}</p><div class="cd" style="margin-bottom:10px"><div class="ct-t">${label}</div></div><div class="g2"><button class="btn btn-o" id="skpN">あとにする</button><button class="btn btn-p" id="goN" data-k="${rc.k}" data-id="${rc.k==="cand"?rc.c.id:rc.k==="task"?rc.t.id:""}">${btnTxt}</button></div>`;$("nxtM").classList.add("on")};
   $("addBtn").onclick=()=>openAdd("");$("clsAdd").onclick=()=>$("addM").classList.remove("on");$("clsCM").onclick=()=>$("candM").classList.remove("on");$("clsNxt").onclick=()=>$("nxtM").classList.remove("on");
   $("svTodo").onclick=()=>add(0);$("svGo").onclick=()=>add(1);
   $("cChips").onclick=e=>{const b=e.target.closest(".cp");if(!b)return;selCid=b.dataset.cid;$("newCIn").value="";rAddUI()};
@@ -236,7 +240,7 @@ window.onerror=function(m,u,l){var e=document.getElementById("lsS");if(e)e.inner
     if(id==="subEnd"){cSub="end";return render()}
     if(id==="clrB"){if(confirm("完了履歴をすべて削除しますか？")){ts=ts.filter(x=>x.s!=="done");save();render()}return}
     if(id==="skpN")return $("nxtM").classList.remove("on");
-    if(id==="goN"){$("nxtM").classList.remove("on");return e.target.dataset.k==="cand"?openAdd(e.target.dataset.id):start(e.target.dataset.id)}
+    if(id==="goN"){$("nxtM").classList.remove("on");const k=e.target.dataset.k;return k==="dig"?startDig():k==="cand"?openAdd(e.target.dataset.id):start(e.target.dataset.id)}
     if(id==="svC"){const c=cs.find(x=>x.id===editCid);if(c){c.w=$("wDate").value||"";save()}$("candM").classList.remove("on");return render()}
     if(id==="delC"){if(confirm("この求職者を削除しますか？")){cs=cs.filter(x=>x.id!==editCid);save();$("candM").classList.remove("on");render()}return}
     const phB=e.target.closest("[data-ph]");
@@ -245,7 +249,7 @@ window.onerror=function(m,u,l){var e=document.getElementById("lsS");if(e)e.inner
     if(wdB){const d=parseInt(wdB.dataset.wd,10);$("wDate").value=d===0?"":addDays(d);return}
     const b=e.target.closest("[data-a]");if(!b)return;
     const a=b.dataset.a,tid=b.dataset.id;
-    if(a==="start")start(tid);else if(a==="pause")pause(tid);else if(a==="done")done(tid);else if(a==="rev")rev(tid);else if(a==="del")del(tid);
+    if(a==="dig")startDig();else if(a==="start")start(tid);else if(a==="pause")pause(tid);else if(a==="done")done(tid);else if(a==="rev")rev(tid);else if(a==="del")del(tid);
     else if(a==="addFor")openAdd(tid);else if(a==="editC")openCandModal(tid,0);else if(a==="touch"){touchCand(tid);save();render()}
   });
   setInterval(()=>{const a=ts.find(t=>t.s==="active"),el=$("lvT");if(!a||!el)return;const r=rem(a,Date.now());el.textContent=clk(r);el.classList.toggle("ov",r<0)},1e3);
