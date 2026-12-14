@@ -9,167 +9,196 @@
 <style>
 :root{--bg:#f4f5f7;--sf:#fff;--sub:#f8fafc;--tx:#0f172a;--tx2:#475569;--mt:#94a3b8;--bd:#e2e8f0;--pr:#1e293b;--ac:#1d4ed8;--wn:#b45309;--dg:#b91c1c;--ok:#15803d;--sb:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;background:var(--bg);color:var(--tx);line-height:1.5;padding-bottom:calc(84px + var(--sb))}
-button,input{font:inherit}
-.hd{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--bd);padding:12px 16px}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;background:var(--bg);color:var(--tx);line-height:1.45;padding-bottom:calc(82px + var(--sb))}
+button,input,select{font:inherit}
+.hd{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--bd);padding:11px 14px}
 .hd-in,.ct,.nav-in{max-width:640px;margin:0 auto}
-.hd-in{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.br{display:flex;align-items:center;gap:10px}
+.hd-in{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.br{display:flex;align-items:center;gap:9px}
 .mk{width:28px;height:28px;border-radius:8px;background:var(--pr);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
 .tt{font-size:16px;font-weight:700;margin:0}
-.sb{font-size:11px;color:var(--mt)}
-.ct{padding:14px 16px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:600;border:1px solid transparent;cursor:pointer}
+.sb{font-size:10px;color:var(--mt)}
+.ct{padding:12px 14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;border-radius:10px;padding:9px 12px;font-size:13px;font-weight:600;border:1px solid transparent;cursor:pointer}
 .btn-p{background:var(--pr);color:#fff}
+.btn-a{background:var(--ac);color:#fff}
 .btn-o{background:var(--sf);color:var(--tx);border-color:var(--bd)}
 .btn-w{background:#fff;color:var(--pr)}
 .btn-l{background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.2)}
 .btn-d{background:transparent;color:var(--dg);border-color:#fecaca}
-.btn-sm{padding:6px 10px;font-size:12px;border-radius:8px}
-.btn-pill{border-radius:999px;padding:8px 14px}
-.act{background:var(--pr);color:#fff;border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 8px 20px rgba(15,23,42,.16)}
-.act-r{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#cbd5e1;margin-bottom:8px}
-.pill{background:rgba(255,255,255,.15);padding:3px 9px;border-radius:999px;font-size:11px;font-weight:600;color:#fff}
-.act-t{font-size:18px;font-weight:700;margin:0 0 12px;word-break:break-word}
-.tm{display:flex;justify-content:space-between;align-items:baseline;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:10px 14px;margin-bottom:12px}
-.tm-v{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums}
+.btn-sm{padding:6px 9px;font-size:11px;border-radius:8px}
+.btn-pill{border-radius:999px;padding:8px 13px;font-size:12px}
+.act{background:var(--pr);color:#fff;border-radius:14px;padding:15px;margin-bottom:12px;box-shadow:0 8px 20px rgba(15,23,42,.15)}
+.act-r{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#cbd5e1;margin-bottom:7px}
+.pill{background:rgba(255,255,255,.15);padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;color:#fff}
+.act-t{font-size:17px;font-weight:700;margin:0 0 10px;word-break:break-word}
+.tm{display:flex;justify-content:space-between;align-items:baseline;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:9px 12px;margin-bottom:11px}
+.tm-v{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums}
 .tm-v.ov{color:#fca5a5}
-.tm-m{text-align:right;font-size:12px;color:#cbd5e1}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.rec{background:var(--sf);border:1px solid var(--bd);border-left:4px solid var(--ac);border-radius:14px;padding:14px;margin-bottom:14px}
+.tm-m{text-align:right;font-size:11px;color:#cbd5e1}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rec{background:var(--sf);border:1px solid var(--bd);border-left:4px solid var(--ac);border-radius:14px;padding:13px;margin-bottom:12px}
 .rec.ug{border-left-color:var(--wn);background:#fffdf7}
+.rec.fl{border-left-color:var(--dg);background:#fffafa}
 .rec-b{font-size:11px;font-weight:700;color:var(--ac)}
 .rec.ug .rec-b{color:var(--wn)}
-.nt{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--tx2);margin-bottom:10px}
-.sum{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
-.sc{background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:10px 12px}
+.rec.fl .rec-b{color:var(--dg)}
+.nt{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--tx2);margin-bottom:9px}
+.sum{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.sc{background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:9px 11px}
 .sc-l{font-size:11px;color:var(--tx2)}
-.sc-v{font-size:19px;font-weight:700}
-.ls{display:flex;flex-direction:column;gap:10px}
-.cd{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:13px}
-.cd-t{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
-.tg{font-size:11px;font-weight:600;padding:2px 7px;border-radius:6px;background:var(--sub);color:var(--tx2);border:1px solid var(--bd)}
+.sc-v{font-size:18px;font-weight:700}
+.ls{display:flex;flex-direction:column;gap:9px}
+.cd{background:var(--sf);border:1px solid var(--bd);border-radius:13px;padding:12px}
+.cd-t{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:5px;flex-wrap:wrap}
+.tg{font-size:10px;font-weight:600;padding:2px 7px;border-radius:6px;background:var(--sub);color:var(--tx2);border:1px solid var(--bd);display:inline-block}
+.tg-b{background:#eff6ff;color:var(--ac);border-color:#bfdbfe}
 .tg-w{background:#fffbeb;color:var(--wn);border-color:#fde68a}
+.tg-r{background:#fef2f2;color:var(--dg);border-color:#fecaca}
 .tg-ok{background:#f0fdf4;color:var(--ok);border-color:#bbf7d0}
-.ct-t{font-size:15px;font-weight:600;margin:0 0 6px;word-break:break-word}
-.mt{font-size:12px;color:var(--tx2);display:flex;gap:10px;margin-bottom:10px}
-.ft{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:9px;border-top:1px solid #f1f5f9}
-.ac{display:flex;gap:6px;flex-wrap:wrap}
-.ttl{font-size:11px;color:var(--mt)}
-.emp{background:var(--sf);border:1px dashed var(--bd);border-radius:14px;padding:32px 16px;text-align:center;color:var(--tx2);font-size:13px}
-.nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.96);border-top:1px solid var(--bd);padding:8px 12px calc(8px + var(--sb))}
-.nav-in{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.tb{border:none;background:transparent;color:var(--mt);border-radius:10px;padding:8px 4px;font-size:12px;font-weight:600;cursor:pointer}
+.ct-t{font-size:14px;font-weight:700;margin:0 0 5px;word-break:break-word}
+.mt{font-size:11px;color:var(--tx2);display:flex;gap:8px;flex-wrap:wrap;margin-bottom:9px}
+.ft{display:flex;justify-content:space-between;align-items:center;gap:6px;padding-top:8px;border-top:1px solid #f1f5f9;flex-wrap:wrap}
+.ac{display:flex;gap:5px;flex-wrap:wrap}
+.ttl{font-size:10px;color:var(--mt)}
+.emp{background:var(--sf);border:1px dashed var(--bd);border-radius:13px;padding:28px 14px;text-align:center;color:var(--tx2);font-size:12px}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.97);border-top:1px solid var(--bd);padding:7px 8px calc(7px + var(--sb))}
+.nav-in{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.tb{border:none;background:transparent;color:var(--mt);border-radius:9px;padding:7px 2px;font-size:11px;font-weight:600;cursor:pointer}
 .tb.on{color:var(--pr);background:var(--sub)}
-.cnt{font-size:10px;padding:1px 6px;border-radius:999px;background:#e2e8f0;color:var(--tx2);margin-left:4px}
+.cnt{font-size:10px;padding:1px 5px;border-radius:999px;background:#e2e8f0;color:var(--tx2);margin-left:2px}
 .tb.on .cnt{background:var(--pr);color:#fff}
-.bg{position:fixed;inset:0;z-index:50;background:rgba(15,23,42,.48);display:none;align-items:flex-end;justify-content:center;padding:12px}
+.bg{position:fixed;inset:0;z-index:50;background:rgba(15,23,42,.48);display:none;align-items:flex-end;justify-content:center;padding:10px}
 .bg.on{display:flex}
-.md{width:100%;max-width:500px;background:var(--sf);border-radius:16px;padding:18px 16px calc(16px + var(--sb));max-height:90vh;overflow-y:auto}
-.md-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
-.md-t{font-size:16px;font-weight:700;margin:0}
-.fd{margin-bottom:12px}
-.fd label{display:block;font-size:12px;font-weight:600;color:var(--tx2);margin-bottom:5px}
-.in{width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;font-size:15px}
+.md{width:100%;max-width:500px;background:var(--sf);border-radius:16px;padding:16px 14px calc(14px + var(--sb));max-height:90vh;overflow-y:auto}
+.md-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.md-t{font-size:15px;font-weight:700;margin:0}
+.fd{margin-bottom:11px}
+.fd label{display:block;font-size:11px;font-weight:600;color:var(--tx2);margin-bottom:4px}
+.in{width:100%;padding:9px 11px;border:1px solid var(--bd);border-radius:9px;font-size:14px;background:#fff}
 .in.hl{border-color:var(--ac);background:#eff6ff}
-.cg{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-.ch{display:flex;justify-content:space-between;padding:9px 10px;border:1px solid var(--bd);border-radius:9px;background:var(--sf);font-size:13px;cursor:pointer}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.ch{display:flex;justify-content:space-between;align-items:center;padding:8px 9px;border:1px solid var(--bd);border-radius:8px;background:var(--sf);font-size:12px;cursor:pointer}
 .ch.on{background:var(--pr);color:#fff;border-color:var(--pr)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:7px}
+.cp{padding:6px 10px;border:1px solid var(--bd);border-radius:999px;background:var(--sf);font-size:12px;cursor:pointer}
+.cp.on{background:var(--pr);color:#fff;border-color:var(--pr)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}
 </style>
 </head>
 <body>
 <header class="hd"><div class="hd-in">
-  <div class="br"><div class="mk">✓</div><div><h1 class="tt">ひとつずつ</h1><div class="sb">自動削除：完了24h / その他48h</div></div></div>
+  <div class="br"><div class="mk">✓</div><div><h1 class="tt">ひとつずつ</h1><div class="sb">中1営業日フォロー / タスク自動消去</div></div></div>
   <button class="btn btn-p btn-pill" id="addBtn" type="button">＋ 仕事を追加</button>
 </div></header>
 <main class="ct"><div id="actS"></div><div id="recS"></div><div id="lsS"></div></main>
 <nav class="nav"><div class="nav-in">
   <button class="tb on" data-t="todo" type="button">未着手<span class="cnt" id="cTodo">0</span></button>
-  <button class="tb" data-t="paused" type="button">中断中<span class="cnt" id="cPaused">0</span></button>
+  <button class="tb" data-t="paused" type="button">中断<span class="cnt" id="cPaused">0</span></button>
+  <button class="tb" data-t="cand" type="button">求職者<span class="cnt" id="cCand">0</span></button>
   <button class="tb" data-t="done" type="button">完了<span class="cnt" id="cDone">0</span></button>
 </div></nav>
 <div class="bg" id="addM"><div class="md">
   <div class="md-h"><h2 class="md-t">仕事を追加</h2><button class="btn btn-o btn-sm" id="clsAdd" type="button">閉じる</button></div>
-  <div class="fd"><label>仕事名</label><input class="in" id="tIn" placeholder="例：田中様へ面談日程の返信" maxlength="80"></div>
-  <div class="fd"><label>カテゴリ</label><div class="cg" id="catG"></div></div>
+  <div class="fd"><label>求職者（選択 または 新規入力）</label><div class="chips" id="cChips"></div><input class="in" id="newCIn" placeholder="新規の求職者名を入力（例：田中A）" maxlength="30"></div>
+  <div class="fd"><label>業務カテゴリ</label><div class="cg" id="catG"></div></div>
+  <div class="fd"><label>仕事名（空欄ならカテゴリ名が入ります）</label><input class="in" id="tIn" placeholder="例：面談日程の返信" maxlength="80"></div>
   <div class="fd"><label>予定時間（分）</label><input class="in" id="mIn" type="number" min="1" max="480" inputmode="numeric" value="3"></div>
   <div class="g2"><button class="btn btn-o" id="svTodo" type="button">未着手に追加</button><button class="btn btn-p" id="svGo" type="button">今すぐ開始</button></div>
 </div></div>
+<div class="bg" id="candM"><div class="md">
+  <div class="md-h"><h2 class="md-t" id="cmT">求職者ステータス</h2><button class="btn btn-o btn-sm" id="clsCM" type="button">閉じる</button></div>
+  <div id="cmB"></div>
+</div></div>
 <div class="bg" id="nxtM"><div class="md">
-  <div class="md-h"><h2 class="md-t">次の仕事を提案</h2><button class="btn btn-o btn-sm" id="clsNxt" type="button">閉じる</button></div>
+  <div class="md-h"><h2 class="md-t">次のアクション</h2><button class="btn btn-o btn-sm" id="clsNxt" type="button">閉じる</button></div>
   <div id="nxtB"></div>
 </div></div>
 <script>
 (function(){
-  const K="hitotsuzutsu_v2",D24=864e5,D48=1728e5,P30=18e5;
-  const CAT=[["LINE返信",3],["ES作成",10],["提案案件だし",60],["提案アポ取り",5],["求人提案準備",30],["状況確認連絡",3],["その他",10]];
-  let ts=[],tab="todo",cat=CAT[0][0];
+  const KT="htz_t3",KC="htz_c3",D24=864e5,D48=1728e5,P30=18e5;
+  const CAT=[["LINE返信",3],["ES作成",10],["提案案件だし",20],["提案アポ取り",5],["求人提案準備",30],["状況確認連絡",3],["その他",10]];
+  const PH=["ヒアリング","案件だし","提案","再度案件だし","面接設定","面接実施","実施後対応","内定承諾待ち"];
+  const END=["成約","不採用","案件なし見切り"];
+  const HOL=new Set(["2026-01-01","2026-01-12","2026-02-11","2026-02-23","2026-03-20","2026-04-29","2026-05-03","2026-05-04","2026-05-05","2026-05-06","2026-07-20","2026-08-11","2026-09-21","2026-09-22","2026-09-23","2026-10-12","2026-11-03","2026-11-23","2027-01-01","2027-01-11","2027-02-11","2027-02-23","2027-03-21","2027-03-22","2027-04-29","2027-05-03","2027-05-04","2027-05-05","2027-07-19","2027-08-11","2027-09-20","2027-09-23","2027-10-11","2027-11-03","2027-11-23"]);
+  let ts=[],cs=[],tab="todo",cSub="active",cat=CAT[0][0],selCid="",editCid="";
   const $=id=>document.getElementById(id);
   const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
   const clk=ms=>{const o=ms<0,a=Math.floor(Math.abs(ms)/1e3);return(o?"+":"")+String(Math.floor(a/60)).padStart(2,"0")+":"+String(a%60).padStart(2,"0")};
   const hm=t=>{if(!t)return"--:--";const d=new Date(t);return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")};
   const dur=ms=>{const m=Math.max(1,Math.round(ms/6e4));return m<60?m+"分":Math.floor(m/60)+"時間"+(m%60?m%60+"分":"")};
+  const ymd=t=>{const d=new Date(t);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+  const addDays=(n)=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+n);return ymd(d.getTime())};
+  const isBiz=d=>d.getDay()!==0&&d.getDay()!==6&&!HOL.has(ymd(d.getTime()));
+  const dayDiff=t=>{const a=new Date(),b=new Date(t);a.setHours(0,0,0,0);b.setHours(0,0,0,0);return Math.floor((a-b)/D24)};
+  const bizDiff=t=>{const a=new Date(),b=new Date(t);a.setHours(0,0,0,0);b.setHours(0,0,0,0);if(a<=b)return 0;let c=0,d=new Date(b);while(d<a){d.setDate(d.getDate()+1);if(isBiz(d))c++}return c};
+  const isEnd=c=>END.includes(c.ph);
+  const isWaiting=c=>!isEnd(c)&&c.w&&c.w>ymd(Date.now());
+  const needsFollow=c=>{if(isEnd(c)||isWaiting(c))return false;if(c.w&&c.w<=ymd(Date.now()))return true;return bizDiff(c.la)>=2};
+  const cName=id=>{const c=cs.find(x=>x.id===id);return c?c.n:""};
   const ttl=t=>{const n=Date.now(),l=t.s==="done"?D24:D48,b=t.s==="done"?(t.ca||t.c):t.c,x=Math.max(0,l-(n-b)),h=Math.floor(x/36e5);return h>=1?"あと"+h+"h":"あと"+Math.max(1,Math.ceil(x/6e4))+"m"};
   const rem=(t,n)=>t.s==="active"&&t.st?t.r-(n-t.st):t.r;
-  const load=()=>{try{ts=JSON.parse(localStorage.getItem(K)||"[]");if(!Array.isArray(ts))ts=[]}catch(e){ts=[]}prune()};
-  const save=()=>{try{localStorage.setItem(K,JSON.stringify(ts))}catch(e){}};
+  const load=()=>{try{ts=JSON.parse(localStorage.getItem(KT)||"[]");cs=JSON.parse(localStorage.getItem(KC)||"[]")}catch(e){ts=[];cs=[]}prune()};
+  const save=()=>{try{localStorage.setItem(KT,JSON.stringify(ts));localStorage.setItem(KC,JSON.stringify(cs))}catch(e){}};
   const prune=()=>{const n=Date.now(),b=ts.length;ts=ts.filter(t=>t.s==="done"?n-(t.ca||t.c)<D24:n-t.c<D48);if(ts.length!==b)save()};
-  const nextRec=()=>{
-    const n=Date.now(),p=ts.filter(t=>t.s==="paused"),u=p.filter(t=>t.pa&&n-t.pa>=P30).sort((a,b)=>a.pa-b.pa);
-    if(u.length)return{t:u[0],r:"中断から30分以上経過（最優先）",u:1};
-    const td=ts.filter(t=>t.s==="todo").sort((a,b)=>a.c-b.c);
-    if(td.length)return{t:td[0],r:"次に着手する未着手タスク",u:0};
-    if(p.length){p.sort((a,b)=>a.pa-b.pa);return{t:p[0],r:"中断中のタスクを再開",u:0}}
-    return null;
-  };
   const pauseAct=n=>{const a=ts.find(t=>t.s==="active");if(!a)return;const e=a.st?n-a.st:0;a.e=(a.e||0)+e;a.r-=e;a.st=null;a.pa=n;a.s="paused"};
   const start=id=>{const n=Date.now(),t=ts.find(x=>x.id===id);if(!t)return;pauseAct(n);t.s="active";t.st=n;t.pa=null;save();render()};
   const pause=id=>{const n=Date.now(),t=ts.find(x=>x.id===id&&x.s==="active");if(!t)return;pauseAct(n);save();render()};
-  const done=id=>{const n=Date.now(),t=ts.find(x=>x.id===id);if(!t)return;if(t.s==="active"&&t.st){const e=n-t.st;t.e=(t.e||0)+e;t.r-=e}t.s="done";t.st=t.pa=null;t.ca=n;save();render();openNxt()};
+  const touchCand=cid=>{const c=cs.find(x=>x.id===cid);if(!c)return;c.la=Date.now();if(c.w&&c.w<=ymd(Date.now()))c.w=""};
+  const done=id=>{
+    const n=Date.now(),t=ts.find(x=>x.id===id);if(!t)return;
+    if(t.s==="active"&&t.st){const e=n-t.st;t.e=(t.e||0)+e;t.r-=e}
+    t.s="done";t.st=t.pa=null;t.ca=n;
+    if(t.cid)touchCand(t.cid);
+    save();render();
+    if(t.cid)openCandModal(t.cid,1);else openNxt();
+  };
   const rev=id=>{const n=Date.now(),t=ts.find(x=>x.id===id);if(!t)return;t.s="todo";t.c=n;t.ca=t.st=t.pa=null;t.e=0;t.r=t.m*6e4;save();render()};
   const del=id=>{ts=ts.filter(x=>x.id!==id);save();render()};
-  const clrDone=()=>{if(confirm("完了履歴をすべて削除しますか？")){ts=ts.filter(x=>x.s!=="done");save();render()}};
+  const nextRec=()=>{
+    const n=Date.now(),p=ts.filter(t=>t.s==="paused"),u=p.filter(t=>t.pa&&n-t.pa>=P30).sort((a,b)=>a.pa-b.pa);
+    if(u.length)return{k:"task",t:u[0],r:"中断30分以上（最優先）",cls:"ug"};
+    const fl=cs.filter(needsFollow).sort((a,b)=>a.la-b.la);
+    if(fl.length)return{k:"cand",c:fl[0],r:fl[0].w?"待機期限が到来（要フォロー）":"最終対応から"+bizDiff(fl[0].la)+"営業日経過",cls:"fl"};
+    const td=ts.filter(t=>t.s==="todo").sort((a,b)=>a.c-b.c);
+    if(td.length)return{k:"task",t:td[0],r:"次に着手する未着手タスク",cls:""};
+    if(p.length){p.sort((a,b)=>a.pa-b.pa);return{k:"task",t:p[0],r:"中断中のタスクを再開",cls:""}}
+    return null;
+  };
   const render=()=>{
     prune();const n=Date.now(),a=ts.find(t=>t.s==="active");
-    $("actS").innerHTML=a?`<div class="act"><div class="act-r"><span class="pill">実行中</span><span>${esc(a.cat)}</span></div><h2 class="act-t">${esc(a.t)}</h2><div class="tm"><div class="tm-v ${rem(a,n)<0?"ov":""}" id="lvT">${clk(rem(a,n))}</div><div class="tm-m"><div>${rem(a,n)<0?"超過":"残り"}</div><div>目標 ${hm(a.st+a.r)} / ${a.m}分</div></div></div><div class="g2"><button class="btn btn-l" data-a="pause" data-id="${a.id}">中断する</button><button class="btn btn-w" data-a="done" data-id="${a.id}">完了にする</button></div></div>`:"";
+    $("actS").innerHTML=a?`<div class="act"><div class="act-r"><span class="pill">実行中</span><span>${a.cid?esc(cName(a.cid))+" / ":""}${esc(a.cat)}</span></div><h2 class="act-t">${esc(a.t)}</h2><div class="tm"><div class="tm-v ${rem(a,n)<0?"ov":""}" id="lvT">${clk(rem(a,n))}</div><div class="tm-m"><div>${rem(a,n)<0?"超過":"残り"}</div><div>目標 ${hm(a.st+a.r)} / ${a.m}分</div></div></div><div class="g2"><button class="btn btn-l" data-a="pause" data-id="${a.id}">中断</button><button class="btn btn-w" data-a="done" data-id="${a.id}">完了にする</button></div></div>`:"";
     const rc=a?null:nextRec();
-    $("recS").innerHTML=rc?`<div class="rec ${rc.u?"ug":""}"><div class="cd-t"><span class="rec-b">${rc.r}</span><span class="tg">${esc(rc.t.cat)}</span></div><div class="ct-t">${esc(rc.t.t)}</div><div class="mt"><span>目安 ${Math.max(1,Math.ceil(Math.max(0,rc.t.r)/6e4))}分</span></div><button class="btn btn-p btn-sm" data-a="start" data-id="${rc.t.id}">${rc.t.s==="paused"?"この仕事を再開":"この仕事を開始"}</button></div>`:"";
+    if(!rc)$("recS").innerHTML="";
+    else if(rc.k==="cand")$("recS").innerHTML=`<div class="rec fl"><div class="cd-t"><span class="rec-b">${rc.r}</span><span class="tg tg-b">${esc(rc.c.ph)}</span></div><div class="ct-t">${esc(rc.c.n)}</div><div class="ac"><button class="btn btn-p btn-sm" data-a="addFor" data-id="${rc.c.id}">タスク開始</button><button class="btn btn-o btn-sm" data-a="touch" data-id="${rc.c.id}">対応済みにする</button><button class="btn btn-o btn-sm" data-a="editC" data-id="${rc.c.id}">フェーズ/待機</button></div></div>`;
+    else $("recS").innerHTML=`<div class="rec ${rc.cls}"><div class="cd-t"><span class="rec-b">${rc.r}</span><span class="tg">${esc(rc.t.cat)}</span></div><div class="ct-t">${rc.t.cid?'<span class="tg tg-b">'+esc(cName(rc.t.cid))+'</span> ':""}${esc(rc.t.t)}</div><div class="mt"><span>目安 ${Math.max(1,Math.ceil(Math.max(0,rc.t.r)/6e4))}分</span></div><button class="btn btn-p btn-sm" data-a="start" data-id="${rc.t.id}">${rc.t.s==="paused"?"再開する":"開始する"}</button></div>`;
     const td=ts.filter(t=>t.s==="todo").sort((x,y)=>x.c-y.c),ps=ts.filter(t=>t.s==="paused").sort((x,y)=>x.pa-y.pa),dn=ts.filter(t=>t.s==="done").sort((x,y)=>(y.ca||0)-(x.ca||0));
-    $("cTodo").textContent=td.length;$("cPaused").textContent=ps.length;$("cDone").textContent=dn.length;
+    const actC=cs.filter(c=>!isEnd(c)),endC=cs.filter(isEnd);
+    $("cTodo").textContent=td.length;$("cPaused").textContent=ps.length;$("cCand").textContent=actC.length;$("cDone").textContent=dn.length;
     let h="";
-    if(tab==="done"){
+    if(tab==="cand"){
+      h+=`<div class="seg"><button class="btn btn-sm ${cSub==="active"?"btn-p":"btn-o"}" id="subAct">進行中 (${actC.length})</button><button class="btn btn-sm ${cSub==="end"?"btn-p":"btn-o"}" id="subEnd">終了 (${endC.length})</button></div>`;
+      const list=(cSub==="active"?actC:endC).sort((a,b)=>(needsFollow(b)?1:0)-(needsFollow(a)?1:0)||a.la-b.la);
+      h+=list.length?`<div class="ls">${list.map(c=>{
+        const nf=needsFollow(c),wt=isWaiting(c),dd=dayDiff(c.la),bd=bizDiff(c.la);
+        return`<div class="cd"><div class="cd-t"><div><span class="tg tg-b">${esc(c.ph)}</span> ${nf?'<span class="tg tg-r">要フォロー</span>':wt?'<span class="tg tg-w">待機 〜'+c.w.slice(5)+'</span>':""}</div><span class="ttl">${dd===0?"今日対応":bd+"営業日前"}</span></div><div class="ct-t">${esc(c.n)}</div><div class="ft"><div class="ac"><button class="btn btn-p btn-sm" data-a="addFor" data-id="${c.id}">＋仕事</button><button class="btn btn-o btn-sm" data-a="editC" data-id="${c.id}">フェーズ/待機</button>${!isEnd(c)?'<button class="btn btn-o btn-sm" data-a="touch" data-id="'+c.id+'">対応済</button>':""}</div></div></div>`;
+      }).join("")}</div>`:'<div class="emp">対象の求職者はいません。<br>「＋ 仕事を追加」から初回登録できます。</div>';
+    }else if(tab==="done"){
       const s0=new Date();s0.setHours(0,0,0,0);const td0=dn.filter(t=>(t.ca||0)>=s0.getTime()),tot=td0.reduce((s,t)=>s+(t.e||0),0);
       h+=`<div class="sum"><div class="sc"><div class="sc-l">今日の完了</div><div class="sc-v">${td0.length}件</div></div><div class="sc"><div class="sc-l">今日の作業時間</div><div class="sc-v">${td0.length?dur(tot):"0分"}</div></div></div><div class="nt"><span>完了から24時間で自動消去</span>${dn.length?'<button class="btn btn-d btn-sm" id="clrB">履歴クリア</button>':""}</div>`;
-      h+=dn.length?`<div class="ls">${dn.map(t=>`<div class="cd"><div class="cd-t"><div><span class="tg tg-ok">完了</span> <span class="tg">${esc(t.cat)}</span></div><span class="ttl">${hm(t.ca)}</span></div><div class="ct-t">${esc(t.t)}</div><div class="mt"><span>実績 ${dur(t.e||0)}</span><span>予定 ${t.m}分</span></div><div class="ft"><button class="btn btn-o btn-sm" data-a="rev" data-id="${t.id}">未着手に戻す</button><span class="ttl">${ttl(t)}</span></div></div>`).join("")}</div>`:'<div class="emp">完了した仕事はまだありません。</div>';
+      h+=dn.length?`<div class="ls">${dn.map(t=>`<div class="cd"><div class="cd-t"><div><span class="tg tg-ok">完了</span> ${t.cid?'<span class="tg tg-b">'+esc(cName(t.cid))+'</span> ':""}<span class="tg">${esc(t.cat)}</span></div><span class="ttl">${hm(t.ca)}</span></div><div class="ct-t">${esc(t.t)}</div><div class="mt"><span>実績 ${dur(t.e||0)}</span><span>予定 ${t.m}分</span></div><div class="ft"><button class="btn btn-o btn-sm" data-a="rev" data-id="${t.id}">未着手に戻す</button><span class="ttl">${ttl(t)}</span></div></div>`).join("")}</div>`:'<div class="emp">完了した仕事はまだありません。</div>';
     }else if(tab==="paused"){
       h+='<div class="nt"><span>登録から48時間で自動消去</span><span>30分以上中断を優先</span></div>';
-      h+=ps.length?`<div class="ls">${ps.map(t=>`<div class="cd"><div class="cd-t"><div><span class="tg">${esc(t.cat)}</span> ${t.pa&&n-t.pa>=P30?'<span class="tg tg-w">30分以上中断</span>':""}</div><span class="ttl">中断 ${hm(t.pa)}</span></div><div class="ct-t">${esc(t.t)}</div><div class="mt"><span>${t.r<0?"超過 ":"残り "}${clk(t.r)}</span><span>予定 ${t.m}分</span></div><div class="ft"><div class="ac"><button class="btn btn-p btn-sm" data-a="start" data-id="${t.id}">再開</button><button class="btn btn-o btn-sm" data-a="done" data-id="${t.id}">完了</button><button class="btn btn-d btn-sm" data-a="del" data-id="${t.id}">削除</button></div><span class="ttl">${ttl(t)}</span></div></div>`).join("")}</div>`:'<div class="emp">中断中の仕事はありません。</div>';
+      h+=ps.length?`<div class="ls">${ps.map(t=>`<div class="cd"><div class="cd-t"><div>${t.cid?'<span class="tg tg-b">'+esc(cName(t.cid))+'</span> ':""}<span class="tg">${esc(t.cat)}</span> ${t.pa&&n-t.pa>=P30?'<span class="tg tg-w">30分以上中断</span>':""}</div><span class="ttl">中断 ${hm(t.pa)}</span></div><div class="ct-t">${esc(t.t)}</div><div class="mt"><span>${t.r<0?"超過 ":"残り "}${clk(t.r)}</span><span>予定 ${t.m}分</span></div><div class="ft"><div class="ac"><button class="btn btn-p btn-sm" data-a="start" data-id="${t.id}">再開</button><button class="btn btn-o btn-sm" data-a="done" data-id="${t.id}">完了</button><button class="btn btn-d btn-sm" data-a="del" data-id="${t.id}">削除</button></div><span class="ttl">${ttl(t)}</span></div></div>`).join("")}</div>`:'<div class="emp">中断中の仕事はありません。</div>';
     }else{
       h+='<div class="nt"><span>登録から48時間で自動消去</span><span>登録順</span></div>';
-      h+=td.length?`<div class="ls">${td.map(t=>`<div class="cd"><div class="cd-t"><span class="tg">${esc(t.cat)}</span><span class="ttl">登録 ${hm(t.c)}</span></div><div class="ct-t">${esc(t.t)}</div><div class="mt"><span>予定 ${t.m}分</span></div><div class="ft"><div class="ac"><button class="btn btn-p btn-sm" data-a="start" data-id="${t.id}">開始</button><button class="btn btn-d btn-sm" data-a="del" data-id="${t.id}">削除</button></div><span class="ttl">${ttl(t)}</span></div></div>`).join("")}</div>`:'<div class="emp">未着手の仕事はありません。<br>右上の「＋ 仕事を追加」から登録してください。</div>';
+      h+=td.length?`<div class="ls">${td.map(t=>`<div class="cd"><div class="cd-t"><div>${t.cid?'<span class="tg tg-b">'+esc(cName(t.cid))+'</span> ':""}<span class="tg">${esc(t.cat)}</span></div><span class="ttl">登録 ${hm(t.c)}</span></div><div class="ct-t">${esc(t.t)}</div><div class="mt"><span>予定 ${t.m}分</span></div><div class="ft"><div class="ac"><button class="btn btn-p btn-sm" data-a="start" data-id="${t.id}">開始</button><button class="btn btn-d btn-sm" data-a="del" data-id="${t.id}">削除</button></div><span class="ttl">${ttl(t)}</span></div></div>`).join("")}</div>`:'<div class="emp">未着手の仕事はありません。<br>右上の「＋ 仕事を追加」から登録してください。</div>';
     }
     $("lsS").innerHTML=h;
   };
-  const rCat=()=>{$("catG").innerHTML=CAT.map(c=>`<button type="button" class="ch ${c[0]===cat?"on":""}" data-c="${c[0]}">${c[0]}<span>${c[1]}分</span></button>`).join("")};
-  const openAdd=()=>{cat=CAT[0][0];$("tIn").value="";$("mIn").value=CAT[0][1];$("mIn").classList.remove("hl");rCat();$("addM").classList.add("on");setTimeout(()=>$("tIn").focus(),50)};
-  const add=go=>{const title=$("tIn").value.trim(),m=Math.max(1,parseInt($("mIn").value,10)||10);if(!title)return $("tIn").focus();const n=Date.now(),o={id:"t"+n+Math.random().toString(36).slice(2,6),t:title,cat:cat,m:m,r:m*6e4,e:0,s:"todo",c:n,st:null,pa:null,ca:null};if(go){pauseAct(n);o.s="active";o.st=n}ts.push(o);save();$("addM").classList.remove("on");render()};
-  const openNxt=()=>{const rc=nextRec();if(!rc)return;$("nxtB").innerHTML=`<p class="mt">${rc.r}</p><div class="cd" style="margin-bottom:12px"><span class="tg">${esc(rc.t.cat)}</span><div class="ct-t" style="margin-top:6px">${esc(rc.t.t)}</div></div><div class="g2"><button class="btn btn-o" id="skpN">あとにする</button><button class="btn btn-p" id="goN" data-id="${rc.t.id}">${rc.t.s==="paused"?"再開する":"開始する"}</button></div>`;$("nxtM").classList.add("on")};
-  $("addBtn").onclick=openAdd;$("clsAdd").onclick=()=>$("addM").classList.remove("on");$("clsNxt").onclick=()=>$("nxtM").classList.remove("on");
-  $("svTodo").onclick=()=>add(0);$("svGo").onclick=()=>add(1);
-  $("catG").onclick=e=>{const b=e.target.closest(".ch");if(!b)return;cat=b.dataset.c;const f=CAT.find(x=>x[0]===cat);if(f)$("mIn").value=f[1];$("mIn").classList.toggle("hl",cat==="その他");rCat()};
-  document.querySelectorAll(".tb").forEach(b=>b.onclick=()=>{tab=b.dataset.t;document.querySelectorAll(".tb").forEach(x=>x.classList.remove("on"));b.classList.add("on");render()});
-  document.addEventListener("click",e=>{
-    if(e.target.id==="clrB")return clrDone();
-    if(e.target.id==="skpN")return $("nxtM").classList.remove("on");
-    if(e.target.id==="goN"){$("nxtM").classList.remove("on");return start(e.target.dataset.id)}
-    const b=e.target.closest("[data-a]");if(!b)return;
-    const a=b.dataset.a,id=b.dataset.id;
-    if(a==="start")start(id);else if(a==="pause")pause(id);else if(a==="done")done(id);else if(a==="rev")rev(id);else if(a==="del")del(id);
-  });
-  setInterval(()=>{const a=ts.find(t=>t.s==="active"),el=$("lvT");if(!a||!el)return;const r=rem(a,Date.now());el.textContent=clk(r);el.classList.toggle("ov",r<0)},1e3);
-  setInterval(render,6e4);document.addEventListener("visibilitychange",()=>{if(!document.hidden)render()});
-  load();render();
-})();
-</script>
-</body>
-</html>
+  const rAddUI=()=>{
+    const actC=cs.filter(c=>!isEnd(c));
+    $("cChips").innerHTML=`<button type="button" class="cp ${selCid===""?"on":""}" data-cid="">指定なし</button>`+actC.map(c=>`<button type="button" class="cp ${selCid===c.id?"on":""}" data-cid="${c.id}">${esc(c.n)}</button>`).join("");
+    $("catG").innerHTML=CAT.map(c=>`<button type="button" class="ch ${c[0]===cat?"on":""}" data-c="${c[0]}">${c[0]}<span>${c[1]}分</span></button>`).join("");
+  };
+  const openAdd=(preCid)=>{selCid=preCid||"";cat=CAT[0][0];$("newCIn").valu
