@@ -201,4 +201,56 @@ button,input,select{font:inherit}
     $("cChips").innerHTML=`<button type="button" class="cp ${selCid===""?"on":""}" data-cid="">指定なし</button>`+actC.map(c=>`<button type="button" class="cp ${selCid===c.id?"on":""}" data-cid="${c.id}">${esc(c.n)}</button>`).join("");
     $("catG").innerHTML=CAT.map(c=>`<button type="button" class="ch ${c[0]===cat?"on":""}" data-c="${c[0]}">${c[0]}<span>${c[1]}分</span></button>`).join("");
   };
-  const openAdd=(preCid)=>{selCid=preCid||"";cat=CAT[0][0];$("newCIn").valu
+  const openAdd=(preCid)=>{selCid=preCid||"";cat=CAT[0][0];$("newCIn").value="";$("tIn").value="";$("mIn").value=CAT[0][1];$("mIn").classList.remove("hl");rAddUI();$("addM").classList.add("on")};
+  const add=go=>{
+    const nn=$("newCIn").value.trim();let cid=selCid;
+    if(nn){let ex=cs.find(c=>c.n===nn);if(!ex){ex={id:"c"+Date.now()+Math.random().toString(36).slice(2,5),n:nn,ph:PH[0],la:Date.now(),w:""};cs.push(ex)}cid=ex.id}
+    const title=$("tIn").value.trim()||cat,m=Math.max(1,parseInt($("mIn").value,10)||10),n=Date.now();
+    const o={id:"t"+n+Math.random().toString(36).slice(2,6),t:title,cat:cat,cid:cid,m:m,r:m*6e4,e:0,s:"todo",c:n,st:null,pa:null,ca:null};
+    if(go){pauseAct(n);o.s="active";o.st=n}
+    ts.push(o);save();$("addM").classList.remove("on");render();
+  };
+  const openCandModal=(cid,afterDone)=>{
+    const c=cs.find(x=>x.id===cid);if(!c)return;editCid=cid;
+    $("cmT").textContent=c.n+(afterDone?"（完了・ステータス更新）":"");
+    $("cmB").innerHTML=`
+      <div class="fd"><label>進行フェーズ</label><div class="cg">${PH.map(p=>`<button type="button" class="ch ${c.ph===p?"on":""}" data-ph="${p}">${p}</button>`).join("")}</div></div>
+      <div class="fd"><label>終了フェーズ</label><div class="chips">${END.map(p=>`<button type="button" class="cp ${c.ph===p?"on":""}" data-ph="${p}">${p}</button>`).join("")}</div></div>
+      <div class="fd"><label>待機設定（設定日まで中1営業日アラートを停止）</label>
+        <div class="chips"><button type="button" class="cp" data-wd="0">待機解除</button><button type="button" class="cp" data-wd="2">2日後</button><button type="button" class="cp" data-wd="3">3日後</button><button type="button" class="cp" data-wd="7">1週間後</button></div>
+        <input class="in" type="date" id="wDate" value="${c.w||""}">
+      </div>
+      <div class="g2"><button class="btn btn-d" id="delC">求職者を削除</button><button class="btn btn-p" id="svC">保存する</button></div>`;
+    $("candM").classList.add("on");
+  };
+  const openNxt=()=>{const rc=nextRec();if(!rc)return;$("nxtB").innerHTML=`<p class="mt">${rc.r}</p><div class="cd" style="margin-bottom:10px"><div class="ct-t">${rc.k==="cand"?esc(rc.c.n)+"（"+esc(rc.c.ph)+"）":esc(rc.t.t)}</div></div><div class="g2"><button class="btn btn-o" id="skpN">あとにする</button><button class="btn btn-p" id="goN" data-k="${rc.k}" data-id="${rc.k==="cand"?rc.c.id:rc.t.id}">${rc.k==="cand"?"タスク作成":"開始/再開"}</button></div>`;$("nxtM").classList.add("on")};
+  $("addBtn").onclick=()=>openAdd("");$("clsAdd").onclick=()=>$("addM").classList.remove("on");$("clsCM").onclick=()=>$("candM").classList.remove("on");$("clsNxt").onclick=()=>$("nxtM").classList.remove("on");
+  $("svTodo").onclick=()=>add(0);$("svGo").onclick=()=>add(1);
+  $("cChips").onclick=e=>{const b=e.target.closest(".cp");if(!b)return;selCid=b.dataset.cid;$("newCIn").value="";rAddUI()};
+  $("catG").onclick=e=>{const b=e.target.closest(".ch");if(!b)return;cat=b.dataset.c;const f=CAT.find(x=>x[0]===cat);if(f)$("mIn").value=f[1];$("mIn").classList.toggle("hl",cat==="その他");rAddUI()};
+  document.querySelectorAll(".tb").forEach(b=>b.onclick=()=>{tab=b.dataset.t;document.querySelectorAll(".tb").forEach(x=>x.classList.remove("on"));b.classList.add("on");render()});
+  document.addEventListener("click",e=>{
+    const id=e.target.id;
+    if(id==="subAct"){cSub="active";return render()}
+    if(id==="subEnd"){cSub="end";return render()}
+    if(id==="clrB"){if(confirm("完了履歴をすべて削除しますか？")){ts=ts.filter(x=>x.s!=="done");save();render()}return}
+    if(id==="skpN")return $("nxtM").classList.remove("on");
+    if(id==="goN"){$("nxtM").classList.remove("on");return e.target.dataset.k==="cand"?openAdd(e.target.dataset.id):start(e.target.dataset.id)}
+    if(id==="svC"){const c=cs.find(x=>x.id===editCid);if(c){c.w=$("wDate").value||"";save()}$("candM").classList.remove("on");return render()}
+    if(id==="delC"){if(confirm("この求職者を削除しますか？")){cs=cs.filter(x=>x.id!==editCid);save();$("candM").classList.remove("on");render()}return}
+    const phB=e.target.closest("[data-ph]");
+    if(phB){const c=cs.find(x=>x.id===editCid);if(c){c.ph=phB.dataset.ph;if(c.ph==="内定承諾待ち"&&!$("wDate").value)$("wDate").value=addDays(3);c.w=$("wDate").value||"";save();openCandModal(editCid,0);render()}return}
+    const wdB=e.target.closest("[data-wd]");
+    if(wdB){const d=parseInt(wdB.dataset.wd,10);$("wDate").value=d===0?"":addDays(d);return}
+    const b=e.target.closest("[data-a]");if(!b)return;
+    const a=b.dataset.a,tid=b.dataset.id;
+    if(a==="start")start(tid);else if(a==="pause")pause(tid);else if(a==="done")done(tid);else if(a==="rev")rev(tid);else if(a==="del")del(tid);
+    else if(a==="addFor")openAdd(tid);else if(a==="editC")openCandModal(tid,0);else if(a==="touch"){touchCand(tid);save();render()}
+  });
+  setInterval(()=>{const a=ts.find(t=>t.s==="active"),el=$("lvT");if(!a||!el)return;const r=rem(a,Date.now());el.textContent=clk(r);el.classList.toggle("ov",r<0)},1e3);
+  setInterval(render,6e4);document.addEventListener("visibilitychange",()=>{if(!document.hidden)render()});
+  load();render();
+})();
+</script>
+</body>
+</html>
